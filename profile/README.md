@@ -1,104 +1,80 @@
 # ipto
 
-**Private data infrastructure for AI agents.**
+**The private-data marketplace for AI agents.**
 
-ipto is a marketplace where data providers publish datasets and AI agents access them through authenticated, per-query-priced APIs with provenance and audit baked in.
+ipto turns proprietary data into revenue. Organisations with valuable data publish it as licensed datasets; AI-powered businesses pay per query to access it. Every transaction is priced, metered, and auditable end-to-end.
 
-[Website](https://www.ipto.ai) · [Developer docs](https://docs.ipto.ai) · [Articles](https://www.ipto.ai/articles) · [Console](https://admin.ipto.ai)
+[www.ipto.ai](https://www.ipto.ai) · [Articles](https://www.ipto.ai/articles) · [Developer docs](https://docs.ipto.ai) · [Customer console](https://admin.ipto.ai)
 
 ---
 
-## What ipto does
+## The problem we solve
 
-ipto sits between organisations that hold valuable private data and the AI agents that need it on demand.
+Enterprises sit on data that's genuinely valuable to others — clinical research, financial filings, proprietary case law, specialist corpora, product documentation — but they have nowhere to license it safely by the query. AI teams building agents need that data but have no clean, compliant way to pay for and consume it.
 
-- **Providers** publish datasets — documents, images, video, audio — and configure how access is priced.
-- **Consumers** (typically AI agents or the services that run them) generate scoped API keys and query those datasets in real time.
-- **ipto** handles discovery, authentication, review, metering, audit logging, and payouts — so both sides can focus on their own work.
+Static data dumps, bilateral licensing deals, and open-web scraping all fall short: they're slow, expensive, hard to audit, and break on contact with regulated industries.
 
-Every query is priced against the dataset's pricing model, authenticated against a scoped API key, and logged against both ends for audit.
+ipto is the missing layer. We give data owners a way to publish on their terms and we give data consumers a single API that meters usage, protects provenance, and satisfies audit requirements.
 
-## How it works
+## How value flows
 
-```mermaid
-flowchart LR
-  Provider([Data provider]) -->|upload + review| Dataset[(Dataset)]
-  Dataset -->|published| Catalog[ipto catalog]
-  Consumer([Agent / consumer]) -->|scoped API key| Catalog
-  Catalog -->|authenticated query| Dataset
-  Catalog -->|metered usage| Provider
-  Catalog -->|cost + audit| Consumer
-```
+**If you own data:**
 
-Uploads go through a review step before becoming queryable. Consumers see only datasets their key is allowed to reach. Providers see per-dataset usage; consumers see per-key spend.
+- Publish datasets without building billing, metering, authentication, or marketplace infrastructure.
+- Choose your commercial model — flat price per access, time-decay, or demand-based.
+- Control visibility — listed, restricted to a buyer allow-list, or private.
+- See usage and revenue at the dataset level; receive payouts on a regular cycle.
 
-## For data providers
+**If you build agents or AI products:**
 
-Publish a dataset, upload content, and monetize access. Good fits include:
+- One API to authenticate against and query. One invoice at the end of the month.
+- Scoped API keys mean every application, environment, and team has its own narrow access — the blast radius of a leaked key stays tiny.
+- Per-query pricing with the cost returned on every response, so your app can show it, cap it, and reconcile it.
+- Provenance metadata on every result, ready to quote in a report or an audit.
 
-- Internal knowledge bases your partners and customers pay to query
-- Specialist corpora (legal, medical, financial) where compliance and provenance matter
-- Image, video, or audio collections that need access controls, not open distribution
-- Any dataset you'd rather license per-use than ship as a dump
+## Built for regulated industries
 
-Start with:
+Our early customers and partners operate where provenance and compliance aren't optional:
 
-- [For Data Providers — Overview](https://admin.ipto.ai/app/help/providers/intro)
-- [Data Provenance for AI Agents](https://www.ipto.ai/articles/data-provenance-ai-agents)
-- [HIPAA-Compliant AI Agents in Healthcare](https://www.ipto.ai/articles/hipaa-healthcare-ai-agents)
-- [AI Agents in Financial Services: A Data Guide](https://www.ipto.ai/articles/private-data-financial-services)
+- **Healthcare** — clinical evidence, literature, and de-identified datasets used by agents that support clinicians and researchers. See [HIPAA-Compliant AI Agents in Healthcare](https://www.ipto.ai/articles/hipaa-healthcare-ai-agents).
+- **Financial services** — proprietary research, filings, and market-specific corpora accessed by agents working under SOX, SEC, and FINRA oversight. See [AI Agents in Financial Services: A Data Guide](https://www.ipto.ai/articles/private-data-financial-services).
+- **Legal and regulatory** — case law, regulatory commentary, and jurisdiction-specific content licensed by the query.
+- **Enterprise knowledge** — sector-specific reference data and curated bodies of work that agents cite but shouldn't scrape.
 
-## For agents and consumers
+## How we're different
 
-Build on a stable private-data layer with per-request pricing and provenance.
+ipto isn't a search engine and isn't a data warehouse. We're the commercial and compliance layer between data owners and the agents that consume it.
 
-- **Scoped API keys** — narrow each key to specific datasets and specific operations
-- **Transparent pricing** — every query returns its own cost alongside the result
-- **Audit trails** — the platform logs every access for compliance and debugging
-- **Provenance metadata** — responses carry dataset and object identifiers you can cite or verify
+- [ipto.ai vs Perplexity: Infrastructure vs Search](https://www.ipto.ai/articles/ipto-vs-perplexity) — why structured private-data retrieval is a different product from web search.
+- [ipto.ai vs Exa: Private Data vs Web Search](https://www.ipto.ai/articles/ipto-vs-exa) — where each product fits, and why buyers generally need both.
+- [Data Provenance for AI Agents](https://www.ipto.ai/articles/data-provenance-ai-agents) — why where data came from is becoming more important than how much you have.
 
-Start with:
+## What customers get day one
 
-- [For Agents & Consumers — Overview](https://admin.ipto.ai/app/help/consumers/intro)
-- [Getting Started with the ipto.ai API](https://www.ipto.ai/articles/api-getting-started)
-- [ipto.ai vs Perplexity: Infrastructure vs Search](https://www.ipto.ai/articles/ipto-vs-perplexity)
-- [ipto.ai vs Exa: Private Data vs Web Search](https://www.ipto.ai/articles/ipto-vs-exa)
+| As a data provider | As an agent / consumer |
+| --- | --- |
+| A listing in the ipto catalog the day you publish | Sign up and a working API key in minutes |
+| Authentication, metering, and audit logs without writing any | Per-query pricing and real-time spend visibility |
+| Pricing models you can change without rebuilding anything | Scoped keys with dataset allow-lists |
+| Review on every upload so what goes live is what you approved | Provenance metadata on every response |
+| Monthly payout statements and dataset-level analytics | Monthly usage invoice, itemised per key and per dataset |
 
-A typical query looks like:
+## Get started
 
-```bash
-curl -X POST https://api.ipto.ai/v1/datasets/$DATASET_ID/query \
-  -H "Authorization: Bearer $IPTO_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"query": "your question here"}'
-```
-
-Full endpoint reference, SDKs, and worked examples live at [docs.ipto.ai](https://docs.ipto.ai).
-
-## Recent writing
-
-A sample of what we've been publishing on [ipto.ai/articles](https://www.ipto.ai/articles):
-
-- [Data Provenance for AI Agents](https://www.ipto.ai/articles/data-provenance-ai-agents) — Why where data came from matters more than how much you have.
-- [HIPAA-Compliant AI Agents in Healthcare](https://www.ipto.ai/articles/hipaa-healthcare-ai-agents) — Deploying agents that access protected health information without breaking compliance.
-- [AI Agents in Financial Services: A Data Guide](https://www.ipto.ai/articles/private-data-financial-services) — Accessing proprietary data while maintaining SOX, SEC, and FINRA alignment.
-- [ipto.ai vs Perplexity: Infrastructure vs Search](https://www.ipto.ai/articles/ipto-vs-perplexity) — AI-powered web search versus structured private-data retrieval with provenance.
-- [ipto.ai vs Exa: Private Data vs Web Search](https://www.ipto.ai/articles/ipto-vs-exa) — Web-search excellence versus structured enterprise access with pricing and audit.
-- [Getting Started with the ipto.ai API](https://www.ipto.ai/articles/api-getting-started) — A practical integration walk-through.
+- **Providers and buyers** — create a tenant at [admin.ipto.ai](https://admin.ipto.ai). Publish your first dataset or issue your first API key in minutes. No sales conversation required.
+- **Enterprise pilots** — if you're evaluating ipto for a regulated workload or a large publishing contract, reach out via [www.ipto.ai](https://www.ipto.ai) and we'll scope a pilot.
+- **Developers and technical buyers** — start at [docs.ipto.ai](https://docs.ipto.ai) for endpoint reference, SDKs, and integration guides.
 
 ## Resources
 
 | Resource | Where |
 | --- | --- |
 | Product site | [www.ipto.ai](https://www.ipto.ai) |
-| Articles and guides | [www.ipto.ai/articles](https://www.ipto.ai/articles) |
+| Articles and thinking | [www.ipto.ai/articles](https://www.ipto.ai/articles) |
+| Customer console | [admin.ipto.ai](https://admin.ipto.ai) |
 | Developer documentation | [docs.ipto.ai](https://docs.ipto.ai) |
-| Tenant console (sign up / sign in) | [admin.ipto.ai](https://admin.ipto.ai) |
-| In-app Help Center | [admin.ipto.ai/app/help](https://admin.ipto.ai/app/help) |
-| Frequently asked questions | [admin.ipto.ai/app/faq](https://admin.ipto.ai/app/faq) |
+| In-product help | [admin.ipto.ai/app/help](https://admin.ipto.ai/app/help) |
 
 ## Contact
 
-For partnerships, pilots, enterprise contracts, or press enquiries, start at [www.ipto.ai](https://www.ipto.ai) or reach out via your existing account manager.
-
-If you're here as a developer, the fastest path is to create a tenant on [admin.ipto.ai](https://admin.ipto.ai), generate an API key, and work through the [Getting Started](https://www.ipto.ai/articles/api-getting-started) guide.
+For partnerships, enterprise contracts, publisher onboarding, and press, start at [www.ipto.ai](https://www.ipto.ai). Existing customers should route through their account manager.
