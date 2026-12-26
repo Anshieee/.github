@@ -1,0 +1,8 @@
+| Sequence | Target | Next contribution and conditions | Issue |
+|---|---|---|---|
+| 1a | [Colab](https://research.google.com/colaboratory/faq.html) | Reproduce cost per accepted trace from documented inputs. Separate Mercor pay from assumed lab spend; verify a clean rerun. | [#41](https://github.com/ipto-ai/the-data-merchants/issues/41) |
+| 1b | [Prime Intellect Verifiers](https://github.com/PrimeIntellect-ai/verifiers/blob/main/docs/building-environments.md) | Replay synthetic orders against two graders. Require deterministic tests and rights to share fixtures. | [#37](https://github.com/ipto-ai/the-data-merchants/issues/37) |
+| 2 | [Zenodo](https://help.zenodo.org/docs/deposit/create-new-upload/) | Prepare a book manifest after the RL edition is frozen. Check figure rights and existing DOI. | [#39](https://github.com/ipto-ai/the-data-merchants/issues/39) |
+| 3 | [GitHub citations](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) | Match the manifest to the released edition; verify book exports in APA and BibTeX. | [#38](https://github.com/ipto-ai/the-data-merchants/issues/38) |
+| 4a | [Free Programming Books](https://github.com/EbookFoundation/free-programming-books/blob/main/docs/CONTRIBUTING.md) | Draft one AI entry only with an anonymous RL PDF download, technical instruction and no duplicate. | [#40](https://github.com/ipto-ai/the-data-merchants/issues/40) |
+| 4b | [Awesome Machine Learning](https://github.com/josephmisiti/awesome-machine-learning#readme) | Draft a free book entry backed by a worked RL exercise. Upstream review requires personal email from a human contributor. | [#42](https://github.com/ipto-ai/the-data-merchants/issues/42) |

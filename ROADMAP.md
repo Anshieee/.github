@@ -2,7 +2,7 @@
 
 [Open the project board](https://github.com/orgs/ipto-ai/projects/1) · Filter by `horizon:Now`, `horizon:Next` or `horizon:Later`. Use `label:"good first issue"` to find tasks for newcomers.
 
-Our next shared milestone is a reproducible walkthrough. A contributor chooses an approved file on a phone, checks it on desktop, verifies the delivery with an assistant and trains a policy on selected fields. Another person should be able to repeat the experiment and explain what the results mean. The book follows the permissions and economics behind that exchange.
+Our shared milestone is a small delivery an AI lab can evaluate independently. A contributor prepares a permitted example, documents the decision and checks for personal information. The buyer verifies the delivery and compares a policy on unseen cases. Another team should be able to repeat the test, explain where it failed and trace a correction back to the affected examples.
 
 ## Now: prove the handoffs
 
@@ -12,9 +12,11 @@ Our next shared milestone is a reproducible walkthrough. A contributor chooses a
 | [Mobile](https://github.com/ipto-ai/dmt-mobile/issues) | [iPhone](https://github.com/ipto-ai/dmt-mobile/issues/58) or [Android](https://github.com/ipto-ai/dmt-mobile/issues/59) | A physical-device walkthrough from offline launch to verified download |
 | [Agent workflows](https://github.com/ipto-ai/dmt-cli/issues) | [Test a phone delivery](https://github.com/ipto-ai/dmt-cli/issues/33) | A repeatable check that runs on an exported phone sample |
 | [RL-studio](https://github.com/ipto-ai/RL-studio/issues) | [Keep related observations together](https://github.com/ipto-ai/RL-studio/issues/3) | A split that prevents the same fictional customer appearing in training and evaluation |
-| [The Data Merchants](https://github.com/ipto-ai/the-data-merchants/issues) | [Follow one receipt through three decisions](https://github.com/ipto-ai/the-data-merchants/issues/1) | A clear example showing what each buyer needs and what can remain private |
+| [The Data Merchants](https://github.com/ipto-ai/the-data-merchants/issues) | [Reproduce a buyer's comparison](https://github.com/ipto-ai/the-data-merchants/issues/1) | Show which model failure would justify buying an expert example, a grader or a simulation |
 
 ## Next: compare outcomes
+
+Start with the [privacy work](https://github.com/ipto-ai/RL-studio/issues?q=is%3Aissue+label%3A%22PII+scrub%22) and [proposed workplace collectors](https://github.com/ipto-ai/RL-studio/issues?q=is%3Aissue+label%3Acollector). A collector must separate what an agent could see at decision time from what happened afterward. Use fictional records and local review.
 
 Measure what changes when inputs are incomplete, cases repeat or a permission changes. Compare the policy with a simple baseline. Give sellers a preview of exactly what a buyer receives. Test the book's pricing assumptions against primary evidence and document what remains uncertain.
 
@@ -23,6 +25,8 @@ Measure what changes when inputs are incomplete, cases repeat or a permission ch
 Expand industry exercises, publish additional international case studies and test consent, withdrawal, receipts and settlement in fictional transactions. Real data sharing and payment require separate authorization and review.
 
 ## How to participate
+
+Want to help other projects use this work? Follow the [GitHub outreach and integration plan](outreach/README.md).
 
 1. Find a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues). Check existing comments and linked pull requests.
 2. Describe your approach on the issue. Follow the repository's contribution guide.
