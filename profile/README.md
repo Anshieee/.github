@@ -32,20 +32,32 @@ Imagine a research team studying coastal change. The team has years of readings,
 | **Contribute a collection** | Explore [publishing and pricing](https://www.ipto.ai/articles/monetize-dataset-mcp), then manage access in the [console](https://admin.ipto.ai). |
 | **Use licensed data** | Review access terms and pricing. Learn how [provenance](https://www.ipto.ai/articles/data-provenance-ai-agents) connects a result to the underlying evidence. |
 | **Build an application or agent** | Use the [API or Model Context Protocol (MCP)](https://docs.ipto.ai) to retrieve authorized data and surface sources and costs in your product. |
+| **Check local files with an agent** | [Install DMT CLI](https://github.com/ipto-ai/dmt-cli#install) and connect its [local MCP server](https://github.com/ipto-ai/dmt-cli#mcp-over-stdio) to inspect a file you select. |
 | **Help shape the network** | Join [GitHub Discussions](https://github.com/orgs/ipto-ai/discussions). Tell us what you collect, what you need to know or which permissions matter to you. |
 
-## Meet dmt and dmt-mobile
+## DMT for desktop, mobile and the command line
 
-Our **alpha** tools start at the point where people collect data.
+All three **alpha** tools use the same offer format. You can draft an offer on your phone, review it on desktop and verify the delivered file from a script.
 
 ![dmt desktop assessing a synthetic coastal temperature dataset](https://raw.githubusercontent.com/ipto-ai/.github/main/profile/dmt-library.png)
 
 - **[dmt](https://github.com/ipto-ai/dmt)** is the desktop workspace. Inspect files locally, review CSV quality, run an optional local model with Mullama, prepare an offer and verify a delivered file.
-- **[dmt-mobile](https://github.com/ipto-ai/dmt-mobile)** is the phone companion. Scan a temporary QR code and send a photo, recording, document or note to your desktop over Tailscale or a trusted local network.
+- **[dmt-mobile](https://github.com/ipto-ai/dmt-mobile)** works offline after setup. [Open the phone app](https://ipto-ai.github.io/dmt-mobile/) to check files, write notes, draft offers and verify deliveries. To send an item to your desktop, scan its temporary QR code over Tailscale or a trusted local network.
+- **[dmt-cli](https://github.com/ipto-ai/dmt-cli)** is a Rust command-line tool for scripts and AI agents. Profile local files, validate or draft offers and verify deliveries with JSON results. [Download a package](https://github.com/ipto-ai/dmt-cli/releases) or [set up the Agent Skill](https://github.com/ipto-ai/dmt-cli#agent-skill).
 
-The desktop owner approves each incoming item. **Saving a file does not publish it.** In this alpha, contributors share offers directly and arrange payment and delivery independently. Network publishing and metered queries use the IPTO console and developer interfaces.
+### Try a delivery check
 
-Both projects are open source under the MIT license. Read the [launch announcement](https://github.com/orgs/ipto-ai/discussions/1), pick a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues) or share a use case in [Discussions](https://github.com/orgs/ipto-ai/discussions).
+With `dmt-cli` on your PATH, run this from the extracted native package or [CLI repository](https://github.com/ipto-ai/dmt-cli):
+
+```sh
+dmt-cli verify examples/observations-offer.json examples/observations.csv
+```
+
+The sample returns `{"matches":true,"reason":"match"}`. This confirms that the file fingerprint, size and table statistics agree with the offer. Check seller identity and usage rights separately.
+
+**Saving a file or drafting an offer does not publish it.** The desktop owner approves each paired upload. Contributors share offers directly and arrange payment and delivery independently. Network publishing and metered queries use the IPTO console and developer interfaces.
+
+All three projects are open source under the MIT license. Pick a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues) or share a use case in [Discussions](https://github.com/orgs/ipto-ai/discussions).
 
 ## What we believe
 
