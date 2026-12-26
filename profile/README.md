@@ -4,6 +4,7 @@
   <p>Contribute data on your terms. Find data you have permission to use. Trace each result to its source.</p>
   <p>
     <a href="https://www.ipto.ai">Explore IPTO</a> ·
+    <a href="https://github.com/orgs/ipto-ai/projects/1">Contributor roadmap</a> ·
     <a href="https://docs.ipto.ai">Developer docs</a> ·
     <a href="https://admin.ipto.ai">Console</a> ·
     <a href="https://github.com/orgs/ipto-ai/discussions">Discussions</a>
@@ -58,7 +59,17 @@ The sample returns `{"matches":true,"reason":"match"}`. This confirms that the f
 
 **Saving a file or drafting an offer does not publish it.** The desktop owner approves each paired upload. Contributors share offers directly and arrange payment and delivery independently. Network publishing and metered queries use the IPTO console and developer interfaces.
 
-All three projects are open source under the MIT license. Pick a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues) or share a use case in [Discussions](https://github.com/orgs/ipto-ai/discussions).
+## Learn how decisions improve
+
+**[RL-studio](https://github.com/ipto-ai/RL-studio)** lets you practice 240 fictional decisions in medical administration, finance, creative work, organizational operations and software engineering. Decide whether to roll back a release or hold an invoice, see the evidence behind the suggested response and compare a policy on unseen cases. You can also verify a DMT delivery before using approved examples for training.
+
+**[The Data Merchants](https://github.com/ipto-ai/the-data-merchants)** follows the money behind a second use of information. Who buys the records? How are prices set? What happens when a buyer wants to train a model? [Read the 61-page first edition](https://github.com/ipto-ai/the-data-merchants/releases/download/v1.0.0/the-data-merchants.pdf).
+
+## Contribute
+
+Use the [public project board](https://github.com/orgs/ipto-ai/projects/1) to find work across all five repositories. Filter by `horizon:Now` for current priorities or [see one starting task for each project](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md).
+
+The four software projects are MIT licensed. The book is available under CC BY 4.0. Pick a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues) or share a use case in [Discussions](https://github.com/orgs/ipto-ai/discussions).
 
 ## What we believe
 
