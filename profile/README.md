@@ -40,12 +40,12 @@ Our **alpha** tools start at the point where people collect data.
 
 ![dmt desktop assessing a synthetic coastal temperature dataset](https://raw.githubusercontent.com/ipto-ai/.github/main/profile/dmt-library.png)
 
-- **dmt** is the desktop workspace. Inspect files locally, review CSV quality, run an optional local model with Mullama, prepare an offer and verify a delivered file.
-- **dmt-mobile** is the phone companion. Scan a temporary QR code and send a photo, recording, document or note to your desktop over Tailscale or a trusted local network.
+- **[dmt](https://github.com/ipto-ai/dmt)** is the desktop workspace. Inspect files locally, review CSV quality, run an optional local model with Mullama, prepare an offer and verify a delivered file.
+- **[dmt-mobile](https://github.com/ipto-ai/dmt-mobile)** is the phone companion. Scan a temporary QR code and send a photo, recording, document or note to your desktop over Tailscale or a trusted local network.
 
 The desktop owner approves each incoming item. **Saving a file does not publish it.** In this alpha, contributors share offers directly and arrange payment and delivery independently. Network publishing and metered queries use the IPTO console and developer interfaces.
 
-The alpha repositories are currently private. Join the [discussion](https://github.com/orgs/ipto-ai/discussions) to share a use case or volunteer to test.
+Both projects are open source under the MIT license. Read the [launch announcement](https://github.com/orgs/ipto-ai/discussions/1), pick a [good first issue](https://github.com/search?q=org%3Aipto-ai+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&type=issues) or share a use case in [Discussions](https://github.com/orgs/ipto-ai/discussions).
 
 ## What we believe
 
