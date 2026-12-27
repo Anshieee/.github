@@ -11,6 +11,20 @@
   </p>
 </div>
 
+## Can a lab replay what it received?
+
+**All ten fictional [RL-studio](https://github.com/ipto-ai/RL-studio) traces replayed byte for byte** after packaging with [RLPack](https://github.com/ipto-ai/rlpack). In the finance exercise, 432 decisions went from 97,601 bytes of JSONL to **1,796 bytes** with a signed index and source information. The lab could restore the decisions and reproduce the policy’s score: 9 correct answers on 12 cases held out of training.
+
+| Synthetic delivery | Signed RLPack | Vortex | Lance 2.2 | Parquet Zstd 17 |
+|---|---:|---:|---:|---:|
+| 1,048,576 decisions | **2.340 MB** | 3.705 MB | 4.110 MB | 2.806 MB |
+| 16,384 steps with shared prompts | **2.860 MB** | 6.027 MB | 6.626 MB | 4.137 MB |
+| 98,304 steps with many possible actions and frequent rewards | 2.733 MB | **2.688 MB** | 2.869 MB | 3.569 MB |
+
+When several answers share a prompt, RLPack stores the prompt once per group. That saved **52.5% compared with Vortex** in the shared-prompt test. These Windows measurements include the signed delivery record in each RLPack file.
+
+**[Run six examples](https://github.com/ipto-ai/rlpack/tree/main/examples)** · [Compare all six workloads](https://github.com/ipto-ai/rlpack/tree/main/bench) · [Download a signed sample](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) · [Explore all 11 projects](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md#one-delivery-across-11-projects) · [Track the work](https://github.com/ipto-ai/.github/issues/10)
+
 ## What should a lab get when it buys data?
 
 Suppose an AI assistant pays an invoice twice. A finance specialist can show it two bills that look identical but cover separate deliveries. She can also show it two bills with different reference numbers that cover the same delivery. The difference is in the receiving records.
@@ -26,6 +40,22 @@ For a lab, the useful question is whether the assistant learns **when to look fo
 | Did it help? | A comparison on unfamiliar cases, including mistakes the previous model handled correctly. |
 
 We want the person who spots a bad answer to have a way to correct it, get credit for the work and reach the teams using that version.
+
+## Follow one invoice from contributor to lab
+
+[**The Data Merchants**](https://github.com/ipto-ai/the-data-merchants#readme), by [Dipankar Sarkar](https://github.com/dipankar) and IPTO contributors, follows a fictional lab deciding what to buy after a duplicate payment. [Try Chapter 9 with the tools](https://github.com/ipto-ai/the-data-merchants#try-chapter-9-with-the-tools) or [download the second edition (PDF)](https://github.com/ipto-ai/the-data-merchants/releases/download/v2.0.0/the-data-merchants.pdf).
+
+Start with [one fictional invoice decision on your phone](https://github.com/ipto-ai/dmt-mobile#field-exercise-from-the-data-merchants). Then [prepare a desktop offer](https://github.com/ipto-ai/dmt#prepare-the-delivery-from-the-data-merchants), [catch a changed amount](https://github.com/ipto-ai/dmt-cli#check-the-delivery-from-the-data-merchants) and [measure decisions on unfamiliar cases](https://github.com/ipto-ai/RL-studio#reproduce-the-book-experiment). You can also run the finance experiment on its own.
+
+## Turn your organization's policies into practice scenarios
+
+Already using **Claude or ChatGPT** with your organization's approved MCP servers? [Add RL-studio alongside them](https://github.com/ipto-ai/RL-studio/blob/main/docs/scenario-mcp.md). For example, ask your assistant to compare purchasing and receiving rules, then draft two fictional invoices that look alike but require different decisions.
+
+1. **Review the draft.** Ask for policy citations separately. Keep real invoices, names and internal identifiers out of the examples.
+2. **Check the cases.** Approve at least two examples per action, then call `scenario_generate`. RL-studio checks for duplicate contexts, missing fields, common identifiers and enough examples to create training and evaluation splits.
+3. **Test the decisions.** Have a specialist verify the answers and permissions. [Import the reviewed JSONL](https://github.com/ipto-ai/RL-studio#use-your-own-data) and measure how often the policy gets unfamiliar cases right.
+
+The scenario server is available in [RL-studio's main branch](https://github.com/ipto-ai/RL-studio#generate-scenarios-with-your-organizations-mcp-servers). Claude can run it locally. Supported ChatGPT web workspaces need an approved Secure MCP Tunnel or authenticated HTTPS gateway. Your assistant handles the source connections; RL-studio receives only the cases submitted to its tool.
 
 ## Research and tools for AI labs
 
@@ -46,6 +76,7 @@ Our open-source tools cover parts of that process. **The examples are fictional.
 - **[DMT desktop](https://github.com/ipto-ai/dmt)** — Collect selected files, inspect missing or duplicate records and prepare an offer.
 - **[DMT Mobile](https://ipto-ai.github.io/dmt-mobile/)** — Take notes, inspect files and verify a delivery on your phone, even offline after setup.
 - **[DMT CLI](https://github.com/ipto-ai/dmt-cli)** — Ask your assistant to check that a delivery matches the offer before using it.
+- **[RLPack](https://github.com/ipto-ai/rlpack)** — Compress RL decisions, sign a delivery and verify it after a direct peer transfer. [Run six examples](https://github.com/ipto-ai/rlpack/tree/main/examples) or [compare sizes and read costs](https://github.com/ipto-ai/rlpack/blob/main/bench/README.md).
 
 ![RL-studio practice case showing a software release decision and feedback](https://raw.githubusercontent.com/ipto-ai/RL-studio/main/practice.png)
 
@@ -53,7 +84,7 @@ Our open-source tools cover parts of that process. **The examples are fictional.
 
 ## Read and contribute
 
-**[The Data Merchants](https://github.com/ipto-ai/the-data-merchants)** follows a lab buying expert work, training tasks and ways to judge the results. [Download the second edition (PDF)](https://github.com/ipto-ai/the-data-merchants/releases/download/v2.0.0/the-data-merchants.pdf). Chapter 9 follows an accountant’s correction through the supply network to the teams that used her example.
+Use the [buyer's field sheet](https://github.com/ipto-ai/the-data-merchants/blob/main/chapters/worksheet.tex) to write down what would change your purchasing decision. For the invoice example, would you accept fewer duplicate payments if legitimate suppliers had to wait longer?
 
 If you know a workflow well, [describe a fictional case](https://github.com/orgs/ipto-ai/discussions/3) where two reasonable people might choose differently. Keep real records and personal details private. If you run evaluations, tell us what evidence you would need before accepting a delivery.
 

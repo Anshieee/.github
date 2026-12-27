@@ -14,6 +14,7 @@
 |---|---|---|
 | [Desktop, mobile and agent tools](dmt.md) | PWABuilder, MCP Inspector, offline browser tests | WinGet, AppImage, Awesome PWA, MCP Registry; signing, packaging and eligibility gates apply |
 | [RL-studio](rl-studio.md) | Agent Skills validation, grading parity, reproducible reset | Awesome RL, Gymnasium, Inspect Evals, Verifiers, Harbor and dataset cards |
+| [RLPack](https://github.com/ipto-ai/rlpack/blob/main/docs/readiness.md) | Independent replay, size and throughput comparisons, two-machine receipt | [Adapter proposals](https://github.com/ipto-ai/rlpack/issues/14) and [upstream submissions](https://github.com/ipto-ai/rlpack/issues/26) remain on hold until the evidence review passes |
 | [The Data Merchants](book.md) | Repeatable calculations, citations and rights audit | Zenodo, Free Programming Books and specialist reading lists where eligible |
 
 ## When to contact another project
