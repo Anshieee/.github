@@ -27,6 +27,12 @@ For a lab, the useful question is whether the assistant learns **when to look fo
 
 We want the person who spots a bad answer to have a way to correct it, get credit for the work and reach the teams using that version.
 
+## Follow one invoice from contributor to lab
+
+[**The Data Merchants**](https://github.com/ipto-ai/the-data-merchants#readme), by Dipankar Sarkar and IPTO contributors, follows a fictional lab deciding what to buy after a duplicate payment. [Try Chapter 9 with the tools](https://github.com/ipto-ai/the-data-merchants#try-chapter-9-with-the-tools) or [download the second edition (PDF)](https://github.com/ipto-ai/the-data-merchants/releases/download/v2.0.0/the-data-merchants.pdf).
+
+Start with [one fictional invoice decision on your phone](https://github.com/ipto-ai/dmt-mobile#field-exercise-from-the-data-merchants). Then [prepare a desktop offer](https://github.com/ipto-ai/dmt#prepare-the-delivery-from-the-data-merchants), [catch a changed amount](https://github.com/ipto-ai/dmt-cli#check-the-delivery-from-the-data-merchants) and [measure decisions on unfamiliar cases](https://github.com/ipto-ai/RL-studio#reproduce-the-book-experiment). You can also run the finance experiment on its own.
+
 ## Research and tools for AI labs
 
 | If you need to… | Start here |
@@ -53,7 +59,7 @@ Our open-source tools cover parts of that process. **The examples are fictional.
 
 ## Read and contribute
 
-**[The Data Merchants](https://github.com/ipto-ai/the-data-merchants)** follows a lab buying expert work, training tasks and ways to judge the results. [Download the second edition (PDF)](https://github.com/ipto-ai/the-data-merchants/releases/download/v2.0.0/the-data-merchants.pdf). Chapter 9 follows an accountant’s correction through the supply network to the teams that used her example.
+Use the [buyer's field sheet](https://github.com/ipto-ai/the-data-merchants/blob/main/chapters/worksheet.tex) to write down what would change your purchasing decision. For the invoice example, would you accept fewer duplicate payments if legitimate suppliers had to wait longer?
 
 If you know a workflow well, [describe a fictional case](https://github.com/orgs/ipto-ai/discussions/3) where two reasonable people might choose differently. Keep real records and personal details private. If you run evaluations, tell us what evidence you would need before accepting a delivery.
 
