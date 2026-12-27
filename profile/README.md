@@ -11,6 +11,20 @@
   </p>
 </div>
 
+## Can a lab replay what it received?
+
+**All ten fictional [RL-studio](https://github.com/ipto-ai/RL-studio) traces replayed byte for byte** after packaging with [RLPack](https://github.com/ipto-ai/rlpack). In the finance exercise, 432 decisions went from 97,601 bytes of JSONL to **1,796 bytes** with a signed index and source information. The lab could restore the decisions and reproduce the policy’s score: 9 correct answers on 12 cases held out of training.
+
+| Synthetic delivery | Signed RLPack | Vortex | Lance 2.2 | Parquet Zstd 17 |
+|---|---:|---:|---:|---:|
+| 1,048,576 decisions | **2.340 MB** | 3.705 MB | 4.110 MB | 2.806 MB |
+| 16,384 steps with shared prompts | **2.860 MB** | 6.027 MB | 6.626 MB | 4.137 MB |
+| 98,304 steps with many possible actions and frequent rewards | 2.733 MB | **2.688 MB** | 2.869 MB | 3.569 MB |
+
+When several answers share a prompt, RLPack stores the prompt once per group. That saved **52.5% compared with Vortex** in the shared-prompt test. These Windows measurements include the signed delivery record in each RLPack file.
+
+**[Run six examples](https://github.com/ipto-ai/rlpack/tree/main/examples)** · [Compare all six workloads](https://github.com/ipto-ai/rlpack/tree/main/bench) · [Download a signed sample](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) · [Explore all 11 projects](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md#one-delivery-across-11-projects) · [Track the work](https://github.com/ipto-ai/.github/issues/10)
+
 ## What should a lab get when it buys data?
 
 Suppose an AI assistant pays an invoice twice. A finance specialist can show it two bills that look identical but cover separate deliveries. She can also show it two bills with different reference numbers that cover the same delivery. The difference is in the receiving records.

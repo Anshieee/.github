@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Added RLPack to the public roadmap, with a two-device transfer exercise and reproducible compression benchmarks.
+- Connected all 11 public repositories to one delivery and replay exercise. The organization profile now compares measured delivery sizes and links to the examples.
 
 ## [v1.0.0](https://github.com/ipto-ai/.github/releases/tag/v1.0.0) — 2026-12-27
 
