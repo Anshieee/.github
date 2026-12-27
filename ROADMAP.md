@@ -14,6 +14,7 @@ Our shared milestone is a small delivery an AI lab can evaluate independently. A
 | [Mobile](https://github.com/ipto-ai/dmt-mobile/issues) | [iPhone](https://github.com/ipto-ai/dmt-mobile/issues/58) or [Android](https://github.com/ipto-ai/dmt-mobile/issues/59) | A physical-device walkthrough from offline launch to verified download |
 | [Agent workflows](https://github.com/ipto-ai/dmt-cli/issues) | [Test a phone delivery](https://github.com/ipto-ai/dmt-cli/issues/33) | A repeatable check that runs on an exported phone sample |
 | [RL-studio](https://github.com/ipto-ai/RL-studio/issues) | [Keep related observations together](https://github.com/ipto-ai/RL-studio/issues/3) | A split that prevents the same fictional customer appearing in training and evaluation |
+| [RLPack](https://github.com/ipto-ai/rlpack/issues) | [Test a signed transfer](https://github.com/ipto-ai/rlpack/issues/1) | A verified delivery across two physical machines and refusal of a mismatched peer |
 | [The Data Merchants](https://github.com/ipto-ai/the-data-merchants/issues) | [Reproduce a buyer's comparison](https://github.com/ipto-ai/the-data-merchants/issues/1) | Show which model failure would justify buying an expert example, a grader or a simulation |
 
 ## Next: compare outcomes

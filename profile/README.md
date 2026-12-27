@@ -62,6 +62,7 @@ Our open-source tools cover parts of that process. **The examples are fictional.
 - **[DMT desktop](https://github.com/ipto-ai/dmt)** — Collect selected files, inspect missing or duplicate records and prepare an offer.
 - **[DMT Mobile](https://ipto-ai.github.io/dmt-mobile/)** — Take notes, inspect files and verify a delivery on your phone, even offline after setup.
 - **[DMT CLI](https://github.com/ipto-ai/dmt-cli)** — Ask your assistant to check that a delivery matches the offer before using it.
+- **[RLPack](https://github.com/ipto-ai/rlpack)** — Compress RL decisions, sign a delivery and verify it after a direct peer transfer. [Run six examples](https://github.com/ipto-ai/rlpack/tree/main/examples) or [compare sizes and read costs](https://github.com/ipto-ai/rlpack/blob/main/bench/README.md).
 
 ![RL-studio practice case showing a software release decision and feedback](https://raw.githubusercontent.com/ipto-ai/RL-studio/main/practice.png)
 
