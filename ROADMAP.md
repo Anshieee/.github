@@ -1,5 +1,7 @@
 # IPTO contributor roadmap
 
+[Published versions, changelogs and planned milestones](RELEASES.md) · [Research lists](profile/README.md#research-and-tools-for-ai-labs)
+
 [Open the project board](https://github.com/orgs/ipto-ai/projects/1) · Filter by `horizon:Now`, `horizon:Next` or `horizon:Later`. Use `label:"good first issue"` to find tasks for newcomers.
 
 Our shared milestone is a small delivery an AI lab can evaluate independently. A contributor prepares a permitted example, documents the decision and checks for personal information. The buyer verifies the delivery and compares a policy on unseen cases. Another team should be able to repeat the test, explain where it failed and trace a correction back to the affected examples.

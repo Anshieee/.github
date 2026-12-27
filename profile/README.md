@@ -27,6 +27,17 @@ For a lab, the useful question is whether the assistant learns **when to look fo
 
 We want the person who spots a bad answer to have a way to correct it, get credit for the work and reach the teams using that version.
 
+## Research and tools for AI labs
+
+| If you need to… | Start here |
+|---|---|
+| Give an agent a realistic place to practice | [Awesome RL Environments](https://github.com/ipto-ai/awesome-rl-environments#readme) — browser, desktop, mobile and robotics tasks |
+| Commission examples and understand how reviewers judge them | [Awesome Human Feedback](https://github.com/ipto-ai/awesome-human-feedback#readme) — expert work, preference data, reward models and supplier reports |
+| Check whether an agent completed the job | [Awesome Agent Evaluation](https://github.com/ipto-ai/awesome-agent-evaluation#readme) — benchmarks, graders and regression tests |
+| Trace a correction to the training runs it affects | [Awesome AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme) — documentation, lineage, quality and privacy |
+
+[Release directory](https://github.com/ipto-ai/.github/blob/main/RELEASES.md) · [Organization changelog](https://github.com/ipto-ai/.github/blob/main/CHANGELOG.md)
+
 ## What you can try today
 
 Our open-source tools cover parts of that process. **The examples are fictional.** Permissions, payment and delivery terms still need to be agreed separately. A file match establishes that the expected file arrived. It cannot establish consent or model quality.
