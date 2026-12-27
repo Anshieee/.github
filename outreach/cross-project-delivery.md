@@ -8,8 +8,8 @@ This worked example shows a synthetic DMT Mobile sample CSV treated as a phone e
 
 | Source | Version / review |
 |---|---|
-| DMT Mobile README (sample CSV flow: "Try a sample CSV", "Save a copy", "Draft an offer", "Verify delivery") | `ipto-ai/dmt-mobile` `main` README, reviewed 2026-12-27 |
-| dmt-cli README / release (standalone verification, exit codes, sample fixtures) | `dmt-cli` v0.1.0-alpha.1 (2026-12-27 release notes) |
+| [DMT Mobile README](https://github.com/ipto-ai/dmt-mobile/blob/main/README.md) (sample CSV flow: "Try a sample CSV", "Save a copy", "Draft an offer", "Verify delivery") | `ipto-ai/dmt-mobile` `main` README, reviewed 2026-12-27 |
+| [dmt-cli release](https://github.com/ipto-ai/dmt-cli/releases/tag/v0.1.0-alpha.1) / README (standalone verification, exit codes, sample fixtures) | `dmt-cli` v0.1.0-alpha.1 (published 2026-12-26 UTC) |
 | Sample fixture used as the exported file (`observations.csv`) and offer (`observations-offer.json`) | `dmt-cli` v0.1.0-alpha.1 release archive (`dmt-cli-0.1.0-alpha.1-linux-arm64.tar.gz`, SHA256 verified against `SHA256SUMS`) |
 
 ## Scenario
@@ -20,35 +20,37 @@ This worked example shows a synthetic DMT Mobile sample CSV treated as a phone e
 
 ## Reproducible check
 
-Commands run on Linux (aarch64) with `dmt-cli 0.1.0-alpha.1` and the release's bundled `examples/` fixtures:
+Commands run on Linux (aarch64) with `dmt-cli 0.1.0-alpha.1` from the release's bundled `examples/` directory:
 
 ```sh
+cd examples/
+
 # 1) Independent verification of the exported sample (expected: match)
-dmt-cli verify offer.json observations.csv
+dmt-cli verify observations-offer.json observations.csv
 echo "exit:$?"
 
 # 2) Renamed copy control (filename is not the proof; content is)
 cp observations.csv renamed-export.csv
-dmt-cli verify offer.json renamed-export.csv
+dmt-cli verify observations-offer.json renamed-export.csv
 echo "exit:$?"
 
 # 3) Changed-file control (flip one byte, then verify)
 python3 -c "b=bytearray(open('observations.csv','rb').read()); b[0]^=1; open('changed.csv','wb').write(b)"
-dmt-cli verify offer.json changed.csv; echo "exit:$?"
+dmt-cli verify observations-offer.json changed.csv; echo "exit:$?"
 ```
 
 Expected result (observed 2026-12-27):
 
 ```text
-$ dmt-cli verify offer.json observations.csv
+$ dmt-cli verify observations-offer.json observations.csv
 {"matches":true,"reason":"match"}
 exit:0
 
-$ dmt-cli verify offer.json renamed-export.csv
+$ dmt-cli verify observations-offer.json renamed-export.csv
 {"matches":true,"reason":"match"}
 exit:0
 
-$ dmt-cli verify offer.json changed.csv
+$ dmt-cli verify observations-offer.json changed.csv
 {"matches":false,"reason":"fingerprint"}
 exit:1
 ```
